@@ -2,9 +2,17 @@
 
 A browser-based financial dashboard for exploring revenue, expenses, profitability, trends, and directional forecasts. The dashboard starts with a 5,000-row daily demo dataset and supports importing your own financial CSV files.
 
-## About this README
+## Screenshots
 
-GitHub automatically displays the root `README.md` on the repository home page.
+### Dashboard overview
+
+![BPR financial analytics dashboard overview](assets/screenshots/overview.png)
+
+### More from the dashboard
+
+| Profit outlook | Multi-file CSV import |
+| --- | --- |
+| ![Profit outlook chart and expense breakdown](assets/screenshots/profit-outlook.png) | ![Import page showing supported financial CSV files](assets/screenshots/multi-file-import.png) |
 
 ## Features
 
@@ -16,23 +24,6 @@ GitHub automatically displays the root `README.md` on the repository home page.
 - CSV import for normalized financial data and multi-file business data.
 - Alerts for unusual monthly changes and year-over-year comparisons.
 - CSV exports, Python analytics tools, Excel workbook, SQL Server examples, and Power BI measures.
-
-## Screenshots
-
-Put screenshot image files in:
-
-    assets/screenshots/
-
-Suggested filenames:
-
-    overview.png
-    revenue-daily.png
-    profit-outlook.png
-    multi-file-import.png
-
-After adding an image, put a Markdown image reference in this README, for example:
-
-    ![BPR dashboard overview](assets/screenshots/overview.png)
 
 ## Run the dashboard
 
