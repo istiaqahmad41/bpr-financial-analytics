@@ -1,6 +1,6 @@
 # BPR Financial Analytics Dashboard
 
-A browser-based financial dashboard for exploring revenue, expenses, profitability, trends, and directional forecasts. The dashboard starts with a 5,000-row daily demo dataset and supports importing your own financial CSV files.
+A browser-based financial dashboard for exploring revenue, expenses, profitability, trends, and directional forecasts. The dashboard supports importing your own financial CSV files.
 
 ## Screenshots
 
@@ -69,20 +69,3 @@ Run the Python tests:
     py -m unittest discover -s python\tests
 
 The Python analytics tool uses monthly records. The browser dashboard has its own daily, monthly, and yearly charts and forecast.
-
-## Project contents
-
-app.js                 Browser dashboard logic
-index.html             Dashboard interface
-styles.css             Dashboard styling
-guide.html             In-app usage guide
-data\                  Default and example CSV datasets
-python\                Python analytics, data generation, and workbook tools
-excel\                 Excel analytics workbook
-sql\                   SQL Server schema and example queries
-powerbi\               Power BI measures and setup notes
-assets\screenshots\    Add README screenshot images here
-
-## Financial data notice
-
-The included demo data is for demonstration and testing. Review and verify any real financial data before using results for business decisions. Forecasts are directional estimates and are not financial advice.
