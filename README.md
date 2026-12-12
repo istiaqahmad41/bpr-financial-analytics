@@ -6,7 +6,7 @@ A ready-to-run finance analytics starter project for exploring business expenses
 
 ## What is included
 
-- **Interactive dashboard:** responsive browser UI with a light default theme and persistent dark/light preferences, glass-style panels, animated KPI values and chart transitions (respecting reduced-motion preferences), Overview, Customers, and Expenses views, reporting-period filters, revenue/profit KPIs, expense mix, financial trend chart, unusual-change alerts, month/quarter year-over-year comparisons, linear-trend forecast, CSV upload, and report/data exports. The Overview keeps its key metrics and trend chart up front; expand **More analysis** to see alerts, comparisons, expenses, forecast, and data actions.
+- **Interactive dashboard:** responsive browser UI with a light default theme and persistent dark/light preferences, animated KPI values and chart transitions (respecting reduced-motion preferences), Overview, Customers, Products, Invoices, Expenses, and dedicated Import data views, reporting-period filters, revenue/profit KPIs, expense mix, financial trend chart, unusual-change alerts, month/quarter year-over-year comparisons, linear-trend forecast, CSV upload, and report/data exports. Import all six business files for product/customer/invoice analysis, use the earlier sales-and-expense pair, or upload the normalized financial CSV.
 - **Customer directory:** loads 100 fictional demo customers from `data/customer_data.csv`. Import a customer CSV from the Customers page to replace the list for the current browser session.
 - **In-app project guide:** open **Open the guide** from the dashboard sidebar for a styled, searchable walkthrough of the dashboard, CSV format, calculations, forecasting, and companion tools.
 - **Excel:** `excel/Financial_Performance_Analytics.xlsx` with a formula-driven dashboard, monthly financial table, and charts. Rebuild it after changing the sample data.
@@ -24,7 +24,7 @@ py -m http.server 8000
 
 Open [http://localhost:8000](http://localhost:8000). The dashboard fetches `data/bpr_alert_dataset_5000.csv` by default, so use a local server instead of opening `index.html` directly.
 
-Use **Upload data** to load another CSV in the browser. The CSV must use these financial columns; the data header can appear after a summary section, and rows before it are ignored. Add an optional `customer_name` column to extract unique names for the Customers page.
+Use **Import data** to load files in the browser. The normalized financial CSV must use these columns; its data header can appear after a summary section, and rows before it are ignored. Add an optional `customer_name` column to extract unique names for the Customers page.
 
 ```text
 date,revenue,cogs,payroll,rent,marketing,software,other_expenses
@@ -36,7 +36,7 @@ For customer-aware data, put `customer_name` after `date`:
 date,customer_name,revenue,cogs,payroll,rent,marketing,software,other_expenses
 ```
 
-`date` may use `YYYY-MM` or `YYYY-MM-DD`. Daily rows are automatically summed into monthly totals so the dashboard charts and forecasts remain monthly. If `customer_name` is present, the Customers page groups rows by name, sums their `revenue`, and shows their latest date in the upload. Contact details and segments are not inferred; the table marks these accounts as found in the CSV. If the column is absent, a separately imported customer directory remains; names from a previous financial upload are reset to the built-in demo list to avoid stale attribution. All financial values should be nonnegative numeric amounts in one consistent currency. The dashboard calculates expenses as the sum of COGS and the listed operating-cost fields; net profit is revenue less those expenses.
+`date` may use `YYYY-MM` or `YYYY-MM-DD`. Daily rows are rolled up monthly for the dashboard's overall KPIs and retained for charting. The Revenue & profitability chart and Profit outlook can use daily, monthly, or yearly intervals; daily is enabled only when the imported data contains complete daily revenue and expense values. Monthly-only rows are never spread or estimated into daily values. If `customer_name` is present, the Customers page groups rows by name, sums their `revenue`, and shows their latest date in the upload. Contact details and segments are not inferred; the table marks these accounts as found in the CSV. If the column is absent, a separately imported customer directory remains; names from a previous financial upload are reset to the built-in demo list to avoid stale attribution. All financial values should be nonnegative numeric amounts in one consistent currency. The dashboard calculates expenses as the sum of COGS and the listed operating-cost fields; net profit is revenue less those expenses.
 
 The customer directory can also be loaded separately with its own CSV schema. The included 100 customer sample records remain fictional; their values are not linked to the financial dataset. A financial CSV with actual `customer_name` values instead populates the directory from its own rows. For a separate directory CSV, use these required columns:
 
@@ -45,6 +45,27 @@ customer_name,email,segment,lifetime_value,last_activity,status
 ```
 
 `lifetime_value` must be a nonnegative number, and `status` must be `Active`, `At risk`, or `Prospect`. The included customer names, values, and `.example` email addresses are fictional and are not linked to the financial dataset. Use **Import CSV** on the Customers page to load your own records; the imported list lasts until the page is reloaded. Download the included CSV from that page as a template. Recreate the 100 fictional records with `py python\generate_demo_customers.py`.
+
+### Import business data
+
+The **Import data** page accepts the expanded six-file workflow. Select exactly one CSV for each schema:
+
+```text
+sales.csv:     order_id,date,customer_id,product_id,quantity,unit_price,discount
+customers.csv: customer_id,name,region,segment,signup_date
+products.csv:  product_id,name,category,unit_cost,list_price
+expenses.csv:  expense_id,date,department,category,vendor,amount
+budget.csv:    month,department,category,budget_amount
+invoices.csv:  invoice_id,order_id,issue_date,due_date,paid_date,amount
+```
+
+Dates use `YYYY-MM` or `YYYY-MM-DD` (budgets use `YYYY-MM`). Values must be nonnegative numeric amounts in one consistent currency. Discounts are percentage points from 0 to 100 (`15` means 15%). Customer and product IDs in sales must exist in their respective files; invoice order IDs must exist in sales.
+
+Invoice amounts are recognized as revenue in the invoice issue month and replace sales-derived revenue for that order. Orders without invoices use their discounted sales-line total. Product revenue is allocated across an order's products in proportion to each discounted sales-line value; unit cost from `products.csv` supplies COGS on the sale month. `paid_date` drives collection status, and unpaid invoices past `due_date` are overdue as of today.
+
+The Overview metrics use the resulting monthly revenue, product COGS, and expense actuals. The Revenue & profitability chart and linear projection can group complete daily inputs by day, month, or year; daily views are unavailable when any required revenue or expense inputs are only monthly. The Products page shows units, recognized revenue, COGS, and gross margin; the Invoices page shows collections and overdue balances; the Expenses page includes department/category actual-versus-budget comparisons. Budget categories use the existing mappings (Salaries→Payroll, Technology→Software, Logistics/Travel/Utilities→Travel & other); unrecognized detailed expense categories roll into Travel & other while retaining their original category in the department table.
+
+Existing formats remain available: a normalized financial CSV on its own; or sales transactions (`date,revenue,cogs`) plus expense budgets (`month,category,amount,budget`), optionally accompanied by a monthly report (`Metric,Value`) for reconciliation. The earlier workflow still displays category budget variance. Files are parsed in the browser and are not uploaded or saved; reload the page to restore the default dataset.
 
 ## Unusual changes and year-over-year comparisons
 
@@ -79,7 +100,7 @@ py python\generate_sample_data.py
 py python\build_workbook.py
 ```
 
-The forecast fits an ordinary least-squares line to up to the latest 12 monthly observations and projects the requested number of months. It does not model seasonality, uncertainty, one-off events, or external drivers; treat it as a directional baseline, not a budget or financial advice.
+`python/analytics.py` fits an ordinary least-squares line to up to the latest 12 monthly observations and projects the requested month horizon. The browser dashboard forecast uses the selected daily, monthly, or yearly interval (up to 90 daily or 12 monthly/yearly observations) and offers 3-, 6-, or 12-period horizons. Neither forecast models seasonality, uncertainty, one-off events, or external drivers; treat them as directional baselines, not a budget or financial advice.
 
 ## SQL Server
 

@@ -69,16 +69,16 @@
         <section class="doc-section" id="overview" data-guide-section>
           <div class="section-heading"><span class="section-number">01</span><div><h2>Your workspace</h2><p>One place to explore your business performance.</p></div></div>
           <div class="doc-card">
-            <p>The BPR dashboard turns financial data into a readable summary of revenue, costs, profitability, and trends. The Overview keeps its key metrics and monthly performance chart visible, with secondary analysis available under <b>More analysis</b>. It loads the included 5,000-row daily dataset by default, groups it into monthly totals, and lets you upload another compatible CSV. KPI values count up and charts animate when data or the reporting period changes; system reduced-motion preferences are respected.</p>
+            <p>The BPR dashboard turns financial data into a readable summary of revenue, costs, profitability, and trends. The Overview keeps its key metrics and performance chart visible, with secondary analysis available under <b>More analysis</b>. It loads the included 5,000-row daily dataset by default, rolls up monthly totals for the KPIs, and lets you switch the chart and forecast between daily, monthly, and yearly intervals. Daily views are enabled only when the imported data contains complete daily revenue and expense values; monthly totals are not estimated into daily values. KPI values count up and charts animate when data or the reporting period changes; system reduced-motion preferences are respected.</p>
             <div class="feature-grid">
               <article class="feature-card"><span class="feature-icon amber">▦</span><h3>Overview</h3><p>See the key metrics and monthly trend first. Expand More analysis for alerts, comparisons, expenses, and forecast.</p></article>
               <article class="feature-card"><span class="feature-icon blue">↕</span><h3>Alerts &amp; comparisons</h3><p>Monitor large month-over-month changes and compare matching months or quarters across years.</p></article>
               <article class="feature-card"><span class="feature-icon green">♙</span><h3>Customers</h3><p>A searchable example account directory with status, segment, contact, and sample lifetime value.</p></article>
-              <article class="feature-card"><span class="feature-icon violet">◷</span><h3>Expenses</h3><p>Category-level spending, share of total, monthly average, latest month, and CSV export.</p></article>
+              <article class="feature-card"><span class="feature-icon violet">◷</span><h3>Expenses</h3><p>Category-level actuals, imported budgets and variance, monthly average, latest month, and CSV export.</p></article>
               <article class="feature-card"><span class="feature-icon blue">☼</span><h3>Your workspace</h3><p>Switch between dark and light appearance. Your choice is remembered in this browser.</p></article>
             </div>
             <div class="callout warning"><span>!</span><p><strong>Alerts and year-over-year analysis</strong> Alerts compare the latest complete month with the prior consecutive month. They flag expenses up at least 30%, revenue down at least 25%, or net margin down at least 5 percentage points; percentage alerts need a nonzero prior-period baseline. Use the Overview comparison selector for the same month or same quarter one year earlier. Partial current months are excluded, and quarter comparisons require all three months in both years.</p></div>
-            <div class="callout"><span>✦</span><p><strong>Quick start</strong> Start the local web server and open the dashboard to see the included financial dataset. Use <b>Upload CSV</b> to temporarily load another file. The detailed format is in <a href="#csv">Upload your CSV</a>.</p></div>
+            <div class="callout"><span>✦</span><p><strong>Quick start</strong> Start the local web server and open the dashboard to see the included financial dataset. Use <b>Import data</b> to load a normalized file or combine sales and expense CSVs. The detailed formats are in <a href="#csv">Upload your CSV</a>.</p></div>
           </div>
         </section>
 
@@ -107,8 +107,8 @@
           <div class="doc-card">
             <div class="steps-grid">
               <div class="step"><b>1</b><div><strong>Open the dashboard</strong><p>Start the local server from the project folder and visit <code>http://localhost:8000</code>.</p></div></div>
-              <div class="step"><b>2</b><div><strong>Choose your file</strong><p>Select <b>Upload CSV</b> in the top bar or <b>Upload data</b> in the dashboard.</p></div></div>
-              <div class="step"><b>3</b><div><strong>Review the result</strong><p>Check the loaded row/month count, reporting period, and totals on Overview and Expenses.</p></div></div>
+              <div class="step"><b>2</b><div><strong>Choose your files</strong><p>Open <b>Import data</b> in the sidebar or top bar. Select one normalized file, the legacy sales-and-expense pair, or all six business files for the expanded evaluation.</p></div></div>
+              <div class="step"><b>3</b><div><strong>Review and apply</strong><p>Resolve any validation messages, apply the import, then review the monthly metrics and actual-versus-budget values.</p></div></div>
             </div>
             <div class="csv-header-row"><div><h3>Required columns</h3><p>The data header may follow a summary section; the importer finds the matching row.</p></div><button class="copy-button" id="copy-csv-header" type="button">Copy header <span>⧉</span></button></div>
             <pre class="code-block"><code id="csv-header-text">date,revenue,cogs,payroll,rent,marketing,software,other_expenses</code></pre>
@@ -127,6 +127,8 @@
               </table>
             </div>
             <div class="callout warning"><span>!</span><p><strong>Important</strong> Use one currency and nonnegative numeric values without currency symbols or thousands separators. Daily rows are summed by month automatically. If <code>customer_name</code> is present, the Customers page sums revenue by name and shows each name's latest date; email, segment, and customer status are not inferred. Each expense category must be separate; the app calculates expense totals itself.</p></div>
+            <div class="callout"><span>↗</span><p><strong>Combine common finance exports</strong> For sales use <code>date,revenue,cogs</code>. For expense budgets use <code>month,category,amount,budget</code>; amount is actual spend. Select both files to combine monthly metrics and show budget variance. Supported categories map Salaries/Payroll to Payroll, Technology/Software to Software, and Logistics, Travel, Utilities, or Other to Travel &amp; other. Add an optional monthly report with <code>Metric,Value</code> columns and a <code>date,revenue</code> marker to check its monthly revenue and summary totals. The report is not required.</p></div>
+            <div class="callout"><span>▣</span><p><strong>Expanded six-file evaluation</strong> Select one each of <code>sales.csv</code> (<code>order_id,date,customer_id,product_id,quantity,unit_price,discount</code>), <code>customers.csv</code> (<code>customer_id,name,region,segment,signup_date</code>), <code>products.csv</code> (<code>product_id,name,category,unit_cost,list_price</code>), <code>expenses.csv</code> (<code>expense_id,date,department,category,vendor,amount</code>), <code>budget.csv</code> (<code>month,department,category,budget_amount</code>), and <code>invoices.csv</code> (<code>invoice_id,order_id,issue_date,due_date,paid_date,amount</code>). IDs must match across files. Discounts are percentage points from 0 to 100. Invoice amounts replace sales-derived revenue for invoiced orders and are recognized by issue month; uninvoiced orders use discounted sales totals. Product revenue is allocated by discounted line value, while unit cost supplies COGS. Review product profitability, invoice collections/overdue balances, department budgets, and the resulting monthly forecast in the dashboard. Files remain in the browser and are not saved.</p></div>
           </div>
         </section>
 
@@ -141,7 +143,7 @@
         <section class="doc-section" id="expenses" data-guide-section>
           <div class="section-heading"><span class="section-number">05</span><div><h2>Expenses page</h2><p>Drill into the costs behind your overall result.</p></div></div>
           <div class="doc-card">
-            <p>The Expenses page breaks the selected data period down into the six expense categories. Its totals, monthly averages, expense shares, and latest-month values update whenever the source data or Overview reporting period changes.</p>
+            <p>The Expenses page breaks the selected data period down into the six expense categories. Its totals, monthly averages, expense shares, and latest-month values update whenever the source data or Overview reporting period changes. The legacy sales-and-expense import shows category budget variance. The six-file evaluation also adds a department/category actual-versus-budget table; positive variance is over budget.</p>
             <div class="expense-preview">
               <div><span>01</span><b>Cost of goods sold</b><small>Direct costs associated with goods sold</small></div>
               <div><span>02</span><b>Payroll</b><small>Employee compensation included in your file</small></div>
@@ -157,7 +159,7 @@
         <section class="doc-section" id="forecast" data-guide-section>
           <div class="section-heading"><span class="section-number">06</span><div><h2>Forecast and trend estimates</h2><p>A useful baseline—not a promise of future performance.</p></div></div>
           <div class="doc-card">
-            <div class="forecast-method"><span class="method-icon">⌁</span><div><strong>Simple linear trend</strong><p>The dashboard fits an ordinary least-squares line to up to the latest 12 monthly values and projects revenue and net profit forward. Choose a 3-, 6-, or 12-month horizon.</p></div></div>
+            <div class="forecast-method"><span class="method-icon">⌁</span><div><strong>Simple linear trend</strong><p>The dashboard fits an ordinary least-squares line at the selected daily, monthly, or yearly interval and projects revenue and net profit forward. It uses up to 90 daily or 12 monthly/yearly observations. Choose a 3-, 6-, or 12-period horizon; the interval control updates the displayed units.</p></div></div>
             <div class="forecast-caveat"><strong>Use judgment with projections</strong><p>This baseline does not model seasonality, uncertainty, one-off events, price changes, business drivers, or market conditions. It is not a budget, financial advice, or a substitute for reviewed financial planning.</p></div>
           </div>
         </section>
