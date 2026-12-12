@@ -1,2 +1,99 @@
-# bpr-financial-analytics
-a financial performance and profitability analytics project covering expense analysis, profit margins, trends and forecasting.
+# Financial Performance & Profitability Analytics
+
+A ready-to-run finance analytics starter project for exploring business expenses, revenue, profit margins, trends, and a simple directional forecast. The browser dashboard loads the provided 1,000-row daily financial dataset by default, rolls it up into monthly totals, and can load a replacement CSV.
+
+> **Dataset note:** `data/financial_performance_1000_rows.csv` is the dashboard's default dataset copied from the supplied file. The separate `data/financial_data.csv` remains synthetic sample data used by the Python and Excel starter tooling. Confirm that financial data is reviewed and authorized before using it for decisions.
+
+## What is included
+
+- **Interactive dashboard:** responsive browser UI with persistent dark/light themes, glass-style panels, animated KPI values and chart transitions (respecting reduced-motion preferences), Overview, Customers, and Expenses views, reporting-period filters, revenue/profit KPIs, expense mix, financial trend chart, unusual-change alerts, month/quarter year-over-year comparisons, linear-trend forecast, CSV upload, and report/data exports. The Overview keeps its key metrics and trend chart up front; expand **More analysis** to see alerts, comparisons, expenses, forecast, and data actions.
+- **Customer directory:** loads 100 fictional demo customers from `data/customer_data.csv`. Import a customer CSV from the Customers page to replace the list for the current browser session.
+- **In-app project guide:** open **Open the guide** from the dashboard sidebar for a styled, searchable walkthrough of the dashboard, CSV format, calculations, forecasting, and companion tools.
+- **Excel:** `excel/Financial_Performance_Analytics.xlsx` with a formula-driven dashboard, monthly financial table, and charts. Rebuild it after changing the sample data.
+- **Python:** standard-library analytics and forecasting scripts in `python/`; only workbook generation requires `openpyxl`.
+- **SQL Server:** starter table and monthly performance view in `sql/schema.sql`, plus trend, expense-mix, and period-summary queries in `sql/analysis_queries.sql`.
+- **Power BI:** DAX measures and setup notes in `powerbi/`.
+
+## Run the dashboard
+
+From this directory, start a local static server:
+
+```powershell
+py -m http.server 8000
+```
+
+Open [http://localhost:8000](http://localhost:8000). The dashboard fetches `data/financial_performance_1000_rows.csv` by default, so use a local server instead of opening `index.html` directly.
+
+Use **Upload data** to load another CSV in the browser. The CSV must use these financial columns; the data header can appear after a summary section, and rows before it are ignored. Add an optional `customer_name` column to extract unique names for the Customers page.
+
+```text
+date,revenue,cogs,payroll,rent,marketing,software,other_expenses
+```
+
+For customer-aware data, put `customer_name` after `date`:
+
+```text
+date,customer_name,revenue,cogs,payroll,rent,marketing,software,other_expenses
+```
+
+`date` may use `YYYY-MM` or `YYYY-MM-DD`. Daily rows are automatically summed into monthly totals so the dashboard charts and forecasts remain monthly. If `customer_name` is present, the Customers page groups rows by name, sums their `revenue`, and shows their latest date in the upload. Contact details and segments are not inferred; the table marks these accounts as found in the CSV. If the column is absent, a separately imported customer directory remains; names from a previous financial upload are reset to the built-in demo list to avoid stale attribution. All financial values should be nonnegative numeric amounts in one consistent currency. The dashboard calculates expenses as the sum of COGS and the listed operating-cost fields; net profit is revenue less those expenses.
+
+The customer directory can also be loaded separately with its own CSV schema. The included 100 customer sample records remain fictional; their values are not linked to the financial dataset. A financial CSV with actual `customer_name` values instead populates the directory from its own rows. For a separate directory CSV, use these required columns:
+
+```text
+customer_name,email,segment,lifetime_value,last_activity,status
+```
+
+`lifetime_value` must be a nonnegative number, and `status` must be `Active`, `At risk`, or `Prospect`. The included customer names, values, and `.example` email addresses are fictional and are not linked to the financial dataset. Use **Import CSV** on the Customers page to load your own records; the imported list lasts until the page is reloaded. Download the included CSV from that page as a template. Recreate the 100 fictional records with `py python\generate_demo_customers.py`.
+
+## Unusual changes and year-over-year comparisons
+
+The Overview checks the latest complete month against the immediately preceding month and flags expense increases of at least 30%, revenue drops of at least 25%, or net-profit-margin drops of at least 5 percentage points. Percent-change alerts require a nonzero previous-month baseline, and gaps between months are not treated as consecutive. The comparison table can show the same month or the same quarter from the previous year. It excludes the current calendar month when it is partial and only compares quarters when all three months are present for both years; if a quarter is incomplete, it uses the latest earlier complete matching quarter.
+
+## Python analytics and workbook
+
+Run the analytics summary and 3-month forecast:
+
+```powershell
+py python\analytics.py
+py python\analytics.py --input data\financial_data.csv --horizon 6
+```
+
+Run the focused Python tests:
+
+```powershell
+py -m unittest discover -s python\tests
+```
+
+Install the Excel workbook dependency, then generate/update the workbook:
+
+```powershell
+py -m pip install -r requirements.txt
+py python\build_workbook.py
+```
+
+Regenerate the deterministic sample dataset and workbook:
+
+```powershell
+py python\generate_sample_data.py
+py python\build_workbook.py
+```
+
+The forecast fits an ordinary least-squares line to up to the latest 12 monthly observations and projects the requested number of months. It does not model seasonality, uncertainty, one-off events, or external drivers; treat it as a directional baseline, not a budget or financial advice.
+
+## SQL Server
+
+1. Create a database and run `sql\schema.sql`.
+2. Load `data\financial_data.csv` into `dbo.MonthlyFinancials`, mapping the date to `MonthStart` and the expense fields to their matching columns.
+3. Run statements from `sql\analysis_queries.sql` and adjust the example date range.
+
+The SQL view provides monthly total expenses, gross profit, net profit, and net profit margin. The included SQL files target Microsoft SQL Server.
+
+## Power BI
+
+1. Import `dbo.MonthlyFinancials` from SQL Server, or import the CSV directly.
+2. Create a calendar table and mark its `Date` column as the date table. Add `YearMonth` as a sortable year-month label and relate it to `MonthlyFinancials[MonthStart]`.
+3. Add the measures in `powerbi\financial_measures.dax`.
+4. Suggested report layout: KPI cards for Revenue, Net Profit, and Net Profit Margin; a monthly line chart for Revenue and Net Profit; a category bar/donut for expenses; a slicer for date; and a YoY growth card.
+
+The report model should use one currency and consistent month-start dates. DAX measure definitions are provided as copyable expressions; create each measure separately in Power BI.

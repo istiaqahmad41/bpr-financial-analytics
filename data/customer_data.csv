@@ -1,0 +1,101 @@
+customer_name,email,segment,lifetime_value,last_activity,status
+Finley Scott,finley.scott.001@customers.example,Enterprise,137926.85,2026-02-15,Active
+Harper Diaz,harper.diaz.002@customers.example,Small business,218649.55,2026-06-22,Prospect
+Dakota Diaz,dakota.diaz.003@customers.example,Enterprise,81849.74,2026-12-04,Active
+Casey Carter,casey.carter.004@customers.example,Mid-market,200426.20,2026-11-10,Active
+Reese Rivera,reese.rivera.005@customers.example,Mid-market,54736.49,2026-03-08,At risk
+Frankie Perry,frankie.perry.006@customers.example,Small business,173251.57,2026-04-24,Active
+Devon Patel,devon.patel.007@customers.example,Small business,201484.45,2026-10-24,Active
+Kendall Wood,kendall.wood.008@customers.example,Mid-market,180578.29,2026-06-11,Active
+Charlie Evans,charlie.evans.009@customers.example,Small business,105283.07,2026-05-06,Active
+Robin Wells,robin.wells.010@customers.example,Small business,226898.01,2026-09-13,Active
+Bailey Cole,bailey.cole.011@customers.example,Mid-market,207308.52,2026-05-07,Active
+Devon Hayes,devon.hayes.012@customers.example,Small business,237300.70,2026-10-24,At risk
+Avery Evans,avery.evans.013@customers.example,Enterprise,8533.53,2026-07-07,Active
+Taylor Perry,taylor.perry.014@customers.example,Small business,56593.51,2026-04-30,Active
+Quinn Evans,quinn.evans.015@customers.example,Small business,68211.57,2026-11-06,Prospect
+Elliot Stone,elliot.stone.016@customers.example,Mid-market,227164.90,2026-04-19,Active
+Kai Rivera,kai.rivera.017@customers.example,Enterprise,136401.03,2026-04-18,Prospect
+Jamie Stone,jamie.stone.018@customers.example,Mid-market,216898.10,2026-09-16,Active
+Skyler Adams,skyler.adams.019@customers.example,Mid-market,207128.21,2026-05-25,Prospect
+Jules Wood,jules.wood.020@customers.example,Small business,82200.27,2026-09-10,Active
+Payton Foster,payton.foster.021@customers.example,Mid-market,201362.93,2026-08-08,At risk
+Sage Perry,sage.perry.022@customers.example,Small business,116701.79,2026-11-09,At risk
+Harper Carter,harper.carter.023@customers.example,Enterprise,162845.98,2026-07-26,Prospect
+Tatum Adams,tatum.adams.024@customers.example,Small business,240919.83,2026-04-29,Active
+Casey Bennett,casey.bennett.025@customers.example,Mid-market,82717.92,2026-06-20,Active
+Remy Rivera,remy.rivera.026@customers.example,Mid-market,43935.13,2026-12-01,At risk
+Drew Hayes,drew.hayes.027@customers.example,Small business,121313.92,2026-02-05,Active
+Shiloh Patel,shiloh.patel.028@customers.example,Small business,78602.21,2026-01-31,Active
+Lane Baker,lane.baker.029@customers.example,Small business,169030.32,2026-06-02,Prospect
+Payton Kim,payton.kim.030@customers.example,Enterprise,88428.94,2026-01-11,Active
+Devon Green,devon.green.031@customers.example,Mid-market,64344.30,2026-06-04,Active
+Finley Turner,finley.turner.032@customers.example,Small business,184405.07,2026-04-26,At risk
+Sawyer Morgan,sawyer.morgan.033@customers.example,Enterprise,64780.16,2026-03-20,Active
+Harper Baker,harper.baker.034@customers.example,Enterprise,10213.84,2026-07-12,Active
+Tatum Diaz,tatum.diaz.035@customers.example,Mid-market,16490.14,2026-05-17,Prospect
+Taylor Adams,taylor.adams.036@customers.example,Enterprise,182025.42,2026-08-26,Active
+Taylor Turner,taylor.turner.037@customers.example,Small business,223445.20,2026-06-04,Active
+Ellis Rivera,ellis.rivera.038@customers.example,Mid-market,50970.97,2026-03-12,Active
+Shiloh James,shiloh.james.039@customers.example,Enterprise,38714.69,2026-11-05,Active
+Lane Price,lane.price.040@customers.example,Enterprise,101799.46,2026-01-29,At risk
+Hayden Cook,hayden.cook.041@customers.example,Enterprise,101780.37,2026-11-24,Active
+Jules Green,jules.green.042@customers.example,Enterprise,233469.93,2026-07-24,Active
+Devon Flores,devon.flores.043@customers.example,Mid-market,118319.47,2026-06-12,Active
+Parker Brooks,parker.brooks.044@customers.example,Mid-market,86102.87,2026-04-01,At risk
+Morgan Cooper,morgan.cooper.045@customers.example,Mid-market,15776.32,2026-09-29,Prospect
+Sawyer Diaz,sawyer.diaz.046@customers.example,Mid-market,29651.75,2026-02-11,Active
+Charlie Patel,charlie.patel.047@customers.example,Mid-market,216641.56,2026-09-22,Active
+Quinn Cole,quinn.cole.048@customers.example,Mid-market,16658.96,2026-07-14,Active
+Cameron Price,cameron.price.049@customers.example,Mid-market,69606.66,2026-09-13,Active
+Bailey Stone,bailey.stone.050@customers.example,Enterprise,71458.02,2026-05-23,Active
+Adrian Brooks,adrian.brooks.051@customers.example,Small business,194617.11,2026-09-07,Active
+Emerson Reed,emerson.reed.052@customers.example,Small business,137332.91,2026-10-15,Active
+Avery Ross,avery.ross.053@customers.example,Mid-market,166101.26,2026-01-03,At risk
+Casey Perry,casey.perry.054@customers.example,Enterprise,141367.96,2026-06-10,At risk
+Avery James,avery.james.055@customers.example,Enterprise,153798.58,2026-04-07,At risk
+Casey Reed,casey.reed.056@customers.example,Mid-market,198777.74,2026-04-24,Prospect
+Finley Ross,finley.ross.057@customers.example,Mid-market,186874.63,2026-02-23,At risk
+Casey Sims,casey.sims.058@customers.example,Mid-market,146931.64,2026-07-09,Prospect
+Reese Perry,reese.perry.059@customers.example,Small business,198634.37,2026-08-11,Active
+Alex Scott,alex.scott.060@customers.example,Enterprise,184124.77,2026-10-01,Active
+Blake Evans,blake.evans.061@customers.example,Small business,144676.15,2026-11-20,At risk
+Bailey Perry,bailey.perry.062@customers.example,Small business,106428.90,2026-06-29,At risk
+Lane Hughes,lane.hughes.063@customers.example,Mid-market,153744.18,2026-11-06,Active
+Lane Reed,lane.reed.064@customers.example,Mid-market,206015.36,2026-01-17,At risk
+Finley Price,finley.price.065@customers.example,Mid-market,3023.63,2026-01-11,Prospect
+Frankie Stone,frankie.stone.066@customers.example,Enterprise,12612.50,2026-03-29,Active
+Remy Carter,remy.carter.067@customers.example,Mid-market,215358.01,2026-09-24,At risk
+Remy Wells,remy.wells.068@customers.example,Enterprise,159302.07,2026-09-21,Prospect
+Devon Gray,devon.gray.069@customers.example,Small business,197325.06,2026-04-04,Active
+Lane Ward,lane.ward.070@customers.example,Mid-market,155302.02,2026-06-13,At risk
+Robin Cooper,robin.cooper.071@customers.example,Enterprise,229227.06,2026-01-25,Active
+Jordan Baker,jordan.baker.072@customers.example,Small business,112885.05,2026-11-06,Active
+Sawyer Hill,sawyer.hill.073@customers.example,Small business,153079.87,2026-04-29,At risk
+Quinn Kelly,quinn.kelly.074@customers.example,Enterprise,120718.76,2026-01-16,At risk
+Elliot Morgan,elliot.morgan.075@customers.example,Small business,151082.27,2026-10-08,Active
+Emerson Young,emerson.young.076@customers.example,Enterprise,232059.30,2026-07-25,At risk
+Finley Stone,finley.stone.077@customers.example,Enterprise,131035.39,2026-10-26,At risk
+Frankie Young,frankie.young.078@customers.example,Mid-market,79024.72,2026-10-15,Active
+Blake Gray,blake.gray.079@customers.example,Mid-market,41598.74,2026-03-07,Active
+Alex Turner,alex.turner.080@customers.example,Mid-market,8234.09,2026-03-30,Active
+Drew Scott,drew.scott.081@customers.example,Small business,26182.76,2026-01-30,At risk
+Devon Hill,devon.hill.082@customers.example,Enterprise,210427.26,2026-12-01,Active
+Rowan Patel,rowan.patel.083@customers.example,Mid-market,22308.35,2026-01-03,At risk
+Rowan Stone,rowan.stone.084@customers.example,Enterprise,245408.98,2026-12-03,Active
+Elliot Bennett,elliot.bennett.085@customers.example,Small business,38566.22,2026-01-18,Active
+Kai Foster,kai.foster.086@customers.example,Small business,67708.34,2026-01-19,Active
+Taylor Brooks,taylor.brooks.087@customers.example,Mid-market,212856.97,2026-12-07,Active
+Taylor Price,taylor.price.088@customers.example,Small business,246033.01,2026-05-01,Active
+Elliot Diaz,elliot.diaz.089@customers.example,Small business,168963.78,2026-01-16,Active
+Finley Brooks,finley.brooks.090@customers.example,Mid-market,97370.89,2026-08-29,Active
+Dakota Brooks,dakota.brooks.091@customers.example,Mid-market,177843.39,2026-02-28,Active
+Dakota Perry,dakota.perry.092@customers.example,Mid-market,84287.22,2026-10-02,Active
+Kendall Kelly,kendall.kelly.093@customers.example,Enterprise,20102.64,2026-11-04,At risk
+Finley Evans,finley.evans.094@customers.example,Enterprise,73968.25,2026-10-14,Active
+Jamie Long,jamie.long.095@customers.example,Small business,72877.57,2026-07-28,Active
+Elliot Sims,elliot.sims.096@customers.example,Small business,187601.08,2026-08-24,Active
+Skyler Diaz,skyler.diaz.097@customers.example,Mid-market,51058.75,2026-12-04,Prospect
+Jamie Carter,jamie.carter.098@customers.example,Small business,123542.94,2026-06-30,Active
+Frankie Cooper,frankie.cooper.099@customers.example,Enterprise,141599.59,2026-09-08,Active
+Parker Carter,parker.carter.100@customers.example,Enterprise,185240.29,2026-09-07,Active

@@ -1,0 +1,42 @@
+Revenue =
+SUM ( MonthlyFinancials[Revenue] )
+
+Cost of Goods Sold =
+SUM ( MonthlyFinancials[CostOfGoodsSold] )
+
+Operating Expenses =
+    SUM ( MonthlyFinancials[Payroll] )
+        + SUM ( MonthlyFinancials[Rent] )
+        + SUM ( MonthlyFinancials[Marketing] )
+        + SUM ( MonthlyFinancials[Software] )
+        + SUM ( MonthlyFinancials[OtherExpenses] )
+
+Total Expenses =
+[Cost of Goods Sold] + [Operating Expenses]
+
+Gross Profit =
+[Revenue] - [Cost of Goods Sold]
+
+Net Profit =
+[Revenue] - [Total Expenses]
+
+Gross Profit Margin =
+DIVIDE ( [Gross Profit], [Revenue] )
+
+Net Profit Margin =
+DIVIDE ( [Net Profit], [Revenue] )
+
+Revenue Previous Year =
+CALCULATE (
+    [Revenue],
+    DATEADD ( 'Date'[Date], -1, YEAR )
+)
+
+Revenue YoY Growth =
+DIVIDE ( [Revenue] - [Revenue Previous Year], [Revenue Previous Year] )
+
+Expenses as % of Revenue =
+DIVIDE ( [Total Expenses], [Revenue] )
+
+Average Monthly Revenue =
+AVERAGEX ( VALUES ( 'Date'[YearMonth] ), [Revenue] )

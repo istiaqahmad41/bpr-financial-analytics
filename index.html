@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1424">
+    <title>BPR Corporation | Financial Performance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=2">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="BPR Corporation home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>BPR<span class="brand-period">.</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <div class="workspace-switcher">
+          <span class="workspace-avatar">BP</span>
+          <span class="workspace-copy"><strong>BPR Corporation</strong><small>Finance workspace</small></span>
+          <span class="switcher-caret">⌄</span>
+        </div>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a class="nav-item active" href="#overview" data-view-link="overview"><span class="nav-icon">▦</span>Overview</a>
+          <a class="nav-item" href="#customers" data-view-link="customers"><span class="nav-icon">♙</span>Customers</a>
+          <a class="nav-item" href="#expenses" data-view-link="expenses"><span class="nav-icon">◷</span>Expenses</a>
+        </nav>
+        <div class="nav-label tools-label">REPORTING</div>
+        <nav class="primary-nav" aria-label="Tools">
+          <a class="nav-item" href="#forecast" data-view-link="forecast"><span class="nav-icon">⌁</span>Forecast</a>
+          <a class="nav-item" href="#data" data-view-link="data"><span class="nav-icon">▤</span>Data &amp; exports</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <div class="help-icon">✳</div>
+            <strong>Need a hand?</strong>
+            <p>Explore the project guide and get more from your numbers.</p>
+            <a href="guide.html">Open the guide <span>↗</span></a>
+          </div>
+          <button class="profile-button" type="button" aria-label="Profile">
+            <span class="profile-avatar">I</span>
+            <span class="profile-copy"><strong>Istiaq</strong><small>Finance lead</small></span>
+            <span class="profile-menu">•••</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="breadcrumb"><span>BPR</span><span class="crumb-divider">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="live-status"><span></span><span id="data-status">Loading data…</span></span>
+            <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">☼</button>
+            <button class="icon-button" id="upload-trigger" type="button" aria-label="Upload CSV" title="Upload a replacement CSV">⇧</button>
+            <button class="export-button" id="export-button" type="button"><span>⇩</span> Export report</button>
+            <input id="csv-input" type="file" accept=".csv,text/csv" hidden>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="view-section" id="view-overview" data-view="overview">
+          <section class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> FINANCIAL INTELLIGENCE</div>
+              <h1>Good morning, Istiaq</h1>
+              <p class="page-subtitle">Here’s how your business is performing. <span id="period-label">Showing all available data</span></p>
+            </div>
+            <div class="heading-controls">
+              <label class="sr-only" for="period-filter">Reporting period</label>
+              <span class="calendar-icon">▦</span>
+              <select id="period-filter" aria-label="Reporting period">
+                <option value="all">All time</option>
+                <option value="12">Last 12 months</option>
+                <option value="6">Last 6 months</option>
+              </select>
+              <button class="more-button" id="refresh-button" type="button" aria-label="Refresh dashboard" title="Refresh dashboard">↻</button>
+            </div>
+          </section>
+
+          <section class="kpi-grid" aria-label="Key financial metrics">
+            <article class="kpi-card">
+              <div class="kpi-top"><span class="kpi-label">Total revenue</span><span class="kpi-icon revenue-icon">↗</span></div>
+              <div class="kpi-value" id="revenue-value">—</div>
+              <div class="kpi-foot"><span class="trend-pill positive" id="revenue-trend">—</span><span>vs. previous period</span></div>
+              <div class="sparkline spark-revenue" aria-hidden="true"><svg viewBox="0 0 170 36"><path d="M1 29 C18 26 19 25 31 27 S49 18 61 21 S80 12 93 17 S112 12 124 14 S147 5 169 4"/></svg></div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top"><span class="kpi-label">Net profit</span><span class="kpi-icon profit-icon">◈</span></div>
+              <div class="kpi-value" id="profit-value">—</div>
+              <div class="kpi-foot"><span class="trend-pill positive" id="profit-trend">—</span><span>vs. previous period</span></div>
+              <div class="sparkline spark-profit" aria-hidden="true"><svg viewBox="0 0 170 36"><path d="M1 31 C17 28 21 24 31 27 S49 16 61 19 S79 22 92 14 S110 17 123 12 S146 8 169 3"/></svg></div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top"><span class="kpi-label">Net profit margin</span><span class="kpi-icon margin-icon">%</span></div>
+              <div class="kpi-value" id="margin-value">—</div>
+              <div class="kpi-foot"><span class="metric-note">Net profit ÷ revenue</span></div>
+              <div class="kpi-progress"><span id="margin-progress"></span></div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top"><span class="kpi-label">Total expenses</span><span class="kpi-icon expense-icon">⌁</span></div>
+              <div class="kpi-value" id="expense-value">—</div>
+              <div class="kpi-foot"><span class="trend-pill neutral" id="expense-ratio">—</span><span>of total revenue</span></div>
+              <div class="expense-mini-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+          </section>
+
+          <section class="content-grid" id="performance">
+            <article class="panel performance-panel">
+              <div class="panel-heading">
+                <div><h2>Revenue &amp; profitability</h2><p>Monthly performance over time</p></div>
+                <button class="subtle-select" type="button" id="chart-mode" aria-label="Chart metric">Monthly <span>⌄</span></button>
+              </div>
+              <div class="chart-legend"><span><i class="legend-dot blue-dot"></i> Revenue</span><span><i class="legend-dot teal-dot"></i> Net profit</span><span class="legend-note">Independent scales</span></div>
+              <div class="chart-wrap" id="performance-chart" role="img" aria-label="Monthly revenue and net profit chart"></div>
+              <div class="chart-footer"><span id="chart-start">—</span><span class="chart-footer-note"><i></i> Actual performance</span><span id="chart-end">—</span></div>
+            </article>
+
+            <article class="panel insight-panel">
+              <div class="panel-heading">
+                <div><h2>At a glance</h2><p>Signals from your numbers</p></div>
+                <span class="insight-spark">✦</span>
+              </div>
+              <div class="insight-main">
+                <div class="insight-icon">↗</div>
+                <div><div class="insight-tag">REVENUE MOMENTUM</div><strong id="momentum-title">—</strong><p id="momentum-copy">—</p></div>
+              </div>
+              <div class="insight-divider"></div>
+              <div class="insight-row"><span class="insight-bullet purple-bullet"></span><span id="insight-expense">—</span></div>
+              <div class="insight-row"><span class="insight-bullet amber-bullet"></span><span id="insight-margin">—</span></div>
+              <a class="insight-link" href="#forecast">Explore your forecast <span>→</span></a>
+            </article>
+          </section>
+
+          <details class="overview-more" id="overview-more">
+            <summary>
+              <span><strong>More analysis</strong><small>Alerts, comparisons, expenses and forecast</small></span>
+              <i aria-hidden="true">⌄</i>
+            </summary>
+            <div class="overview-more-content">
+          <section class="content-grid analytics-comparison-grid" aria-label="Financial alerts and year-over-year comparison">
+            <article class="panel change-alert-panel">
+              <div class="panel-heading">
+                <div><h2>Unusual-change alerts</h2><p id="alert-period-label">Evaluates the latest complete month.</p></div>
+                <span class="alert-badge">MONITORING</span>
+              </div>
+              <ul class="change-alert-list" id="change-alerts" aria-live="polite">
+                <li class="alert-empty">Loading monthly changes…</li>
+              </ul>
+              <p class="panel-footnote">Triggers: expenses +30%, revenue −25%, or net margin −5 percentage points month over month.</p>
+            </article>
+
+            <article class="panel yoy-panel">
+              <div class="panel-heading">
+                <div><h2>Year-over-year comparison</h2><p id="yoy-period-label">Comparing matching periods.</p></div>
+                <label class="sr-only" for="yoy-mode">Year-over-year comparison period</label>
+                <select class="subtle-select" id="yoy-mode">
+                  <option value="month">Same month</option>
+                  <option value="quarter">Same quarter</option>
+                </select>
+              </div>
+              <div class="comparison-table-wrap">
+                <table class="comparison-table">
+                  <thead><tr><th>Metric</th><th id="yoy-current-heading">Current</th><th id="yoy-prior-heading">Previous</th><th>Change</th></tr></thead>
+                  <tbody id="yoy-rows"><tr><td class="empty-state" colspan="4">Loading comparison…</td></tr></tbody>
+                </table>
+              </div>
+              <p class="panel-footnote">Uses the latest complete matching period available in the uploaded data.</p>
+            </article>
+          </section>
+
+          <section class="content-grid lower-grid" id="expense-summary">
+            <article class="panel expenses-panel">
+              <div class="panel-heading">
+                <div><h2>Expense breakdown</h2><p>Where your money is going</p></div>
+                <button class="text-button" type="button" id="expense-sort">By amount <span>⌄</span></button>
+              </div>
+              <div class="expense-chart-layout">
+                <div class="donut-wrap">
+                  <div class="donut" id="expense-donut"><div class="donut-center"><strong id="donut-total">—</strong><span>total spend</span></div></div>
+                </div>
+                <div class="expense-legend" id="expense-legend"></div>
+              </div>
+              <div class="expense-footnote"><span class="tiny-info">i</span> Includes cost of goods sold and operating expenses</div>
+            </article>
+
+            <article class="panel forecast-panel" id="forecast">
+              <div class="panel-heading">
+                <div><h2>Profit outlook</h2><p>Linear trend projection</p></div>
+                <label class="sr-only" for="forecast-horizon">Forecast length</label>
+                <select class="subtle-select horizon-select" id="forecast-horizon">
+                  <option value="3">Next 3 months</option>
+                  <option value="6">Next 6 months</option>
+                  <option value="12">Next 12 months</option>
+                </select>
+              </div>
+              <div class="forecast-summary">
+                <div><span class="forecast-label">Projected revenue</span><strong id="forecast-revenue">—</strong></div>
+                <div><span class="forecast-label">Projected net profit</span><strong class="teal-text" id="forecast-profit">—</strong></div>
+              </div>
+              <div class="forecast-chart" id="forecast-chart" role="img" aria-label="Profit forecast chart"></div>
+              <div class="forecast-caption"><span class="forecast-key"><i></i> Historical</span><span class="forecast-key"><i></i> Projection</span><span class="forecast-disclaimer">Directional estimate, not financial advice</span></div>
+            </article>
+          </section>
+
+          <section class="data-strip" id="data">
+            <div class="data-strip-icon">▤</div>
+            <div class="data-strip-copy"><strong>Your data, your way</strong><span>Download a CSV or replace the sample dataset to explore your own financials.</span></div>
+            <button class="outline-button" type="button" id="download-csv">Download CSV <span>↓</span></button>
+            <button class="outline-button" type="button" id="upload-inline">Upload data <span>↑</span></button>
+          </section>
+            </div>
+          </details>
+          <footer class="footer" id="reports"><span>© 2026 BPR Corporation</span><span>Financial performance workspace <i></i> Demo dataset</span></footer>
+          </section>
+
+          <section class="view-section" id="view-customers" data-view="customers" hidden>
+            <section class="page-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-dot"></span> CUSTOMER RELATIONSHIPS</div>
+                <h1>Customer details</h1>
+                <p class="page-subtitle">A snapshot of your customer portfolio and account activity.</p>
+              </div>
+              <span class="data-badge"><i></i> <span id="customer-source-badge">Fictional demo records</span></span>
+            </section>
+            <section class="kpi-grid customer-kpis" aria-label="Customer metrics">
+              <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Total customers</span><span class="kpi-icon revenue-icon">♙</span></div><div class="kpi-value" id="customer-count">—</div><div class="kpi-foot"><span class="metric-note" id="customer-count-note">Across all account segments</span></div></article>
+              <article class="kpi-card"><div class="kpi-top"><span class="kpi-label" id="customer-revenue-label">Portfolio value</span><span class="kpi-icon profit-icon">↗</span></div><div class="kpi-value" id="customer-revenue">—</div><div class="kpi-foot"><span class="metric-note" id="customer-value-note">Sample lifetime account value</span></div></article>
+              <article class="kpi-card"><div class="kpi-top"><span class="kpi-label" id="customer-active-label">Active accounts</span><span class="kpi-icon margin-icon">✓</span></div><div class="kpi-value" id="customer-active">—</div><div class="kpi-foot"><span class="metric-note" id="customer-active-note">Current customer status</span></div></article>
+              <article class="kpi-card"><div class="kpi-top"><span class="kpi-label" id="customer-average-label">Average account value</span><span class="kpi-icon expense-icon">◇</span></div><div class="kpi-value" id="customer-average">—</div><div class="kpi-foot"><span class="metric-note" id="customer-average-note">Across listed accounts</span></div></article>
+            </section>
+            <article class="panel directory-panel">
+              <div class="panel-heading directory-heading">
+                <div><h2>Customer directory</h2><p id="customer-directory-description">Search accounts and review contact details</p></div>
+                <div class="table-tools">
+                  <label class="search-field"><span>⌕</span><input id="customer-search" type="search" placeholder="Search customers" aria-label="Search customers"></label>
+                  <label class="sr-only" for="customer-status">Filter by status</label>
+                  <select class="table-select" id="customer-status"><option value="all">All statuses</option><option value="Active">Active</option><option value="At risk">At risk</option><option value="Prospect">Prospect</option><option value="In CSV" hidden>In CSV</option></select>
+                  <button class="outline-button import-customer-button" id="import-customers" type="button">Import CSV <span>↑</span></button>
+                  <input id="customers-input" type="file" accept=".csv,text/csv" hidden>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Customer</th><th>Segment</th><th id="customer-value-heading">Lifetime value</th><th>Last activity</th><th>Status</th></tr></thead>
+                  <tbody id="customer-rows"></tbody>
+                </table>
+              </div>
+              <div class="table-foot"><span id="customer-result-count">—</span><span><span id="customer-source-note">Fictional demo records are separate from financial totals.</span> <a class="download-customer-csv" href="data/customer_data.csv" download>Download customer CSV</a></span></div>
+            </article>
+          </section>
+
+          <section class="view-section" id="view-expenses" data-view="expenses" hidden>
+            <section class="page-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-dot"></span> COST MANAGEMENT</div>
+                <h1>Expenses &amp; cost drivers</h1>
+                <p class="page-subtitle">Explore category spend, its revenue share, and latest monthly costs. <span id="expense-period-label"></span></p>
+              </div>
+              <button class="outline-button" type="button" id="expense-export">Export expenses <span>↓</span></button>
+            </section>
+            <section class="kpi-grid expense-kpis" aria-label="Expense metrics">
+              <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Total expenses</span><span class="kpi-icon expense-icon">⌁</span></div><div class="kpi-value" id="detail-expense-total">—</div><div class="kpi-foot"><span class="metric-note">Selected reporting period</span></div></article>
+              <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Monthly average</span><span class="kpi-icon revenue-icon">◷</span></div><div class="kpi-value" id="detail-expense-average">—</div><div class="kpi-foot"><span class="metric-note">Average across selected months</span></div></article>
+              <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Largest cost category</span><span class="kpi-icon margin-icon">↗</span></div><div class="kpi-value category-kpi" id="detail-expense-top">—</div><div class="kpi-foot"><span class="metric-note" id="detail-expense-top-share">—</span></div></article>
+              <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Expenses / revenue</span><span class="kpi-icon profit-icon">%</span></div><div class="kpi-value" id="detail-expense-ratio">—</div><div class="kpi-foot"><span class="metric-note">Expense ratio for this period</span></div></article>
+            </section>
+            <article class="panel directory-panel">
+              <div class="panel-heading directory-heading">
+                <div><h2>Category breakdown</h2><p>Amounts update with the reporting period selected on Overview</p></div>
+                <button class="text-button" type="button" id="detail-expense-sort">Sort: highest spend <span>⌄</span></button>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table expense-table">
+                  <thead><tr><th>Expense category</th><th>Share of spend</th><th>Total spend</th><th>Monthly average</th><th>Latest month</th></tr></thead>
+                  <tbody id="expense-rows"></tbody>
+                </table>
+              </div>
+              <div class="expense-page-note"><span class="tiny-info">i</span> Costs are calculated from the expense columns in your uploaded CSV. Sample categories are not vendor invoices.</div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js?v=2"></script>
+  </body>
+</html>

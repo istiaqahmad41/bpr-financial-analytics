@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1424">
+    <title>Project guide | BPR Corporation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="guide.css?v=2">
+  </head>
+  <body>
+    <header class="guide-header">
+      <a class="guide-brand" href="index.html" aria-label="BPR Corporation dashboard">
+        <span class="guide-mark"><i></i><i></i><i></i></span>
+        <span>BPR<span>.</span></span>
+      </a>
+      <div class="guide-header-right">
+        <span class="guide-crumb">Help center <b>/</b> Project guide</span>
+        <button class="guide-theme" id="guide-theme" type="button" aria-label="Switch to light mode" title="Switch theme">☼</button>
+        <a class="back-dashboard" href="index.html"><span>←</span> Back to dashboard</a>
+      </div>
+    </header>
+
+    <div class="guide-layout">
+      <aside class="guide-sidebar">
+        <div class="guide-sidebar-title">IN THIS GUIDE</div>
+        <nav class="guide-nav" aria-label="Guide contents">
+          <a class="selected" href="#start">Getting started</a>
+          <a href="#overview">Dashboard overview</a>
+          <a href="#metrics">Understanding your metrics</a>
+          <a href="#csv">Upload your CSV</a>
+          <a href="#customers">Customer details</a>
+          <a href="#expenses">Expenses page</a>
+          <a href="#forecast">Forecast</a>
+          <a href="#tools">Excel, Python, SQL &amp; Power BI</a>
+          <a href="#troubleshooting">Troubleshooting &amp; data notes</a>
+        </nav>
+        <div class="guide-sidebar-note"><span>✦</span><strong>Start with your data</strong><p>Upload a monthly or daily financial CSV to personalize the dashboard.</p><a href="#csv">See the CSV format →</a></div>
+      </aside>
+
+      <main class="guide-main">
+        <section class="guide-hero" data-guide-section id="start">
+          <div class="hero-copy">
+            <div class="guide-eyebrow"><i></i> BPR CORPORATION · USER GUIDE</div>
+            <h1>Make sense of<br>your <em>financials.</em></h1>
+            <p>A practical guide to exploring performance, understanding costs, and using the tools in your BPR analytics workspace.</p>
+            <div class="hero-actions">
+              <a class="primary-link" href="index.html">Explore the dashboard <span>↗</span></a>
+              <a class="secondary-link" href="#csv">How to upload your data <span>↓</span></a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-glow"></div>
+            <div class="art-card art-card-back"><span>NET MARGIN</span><b>+4.8%</b><i>↗</i></div>
+            <div class="art-card art-card-front"><div class="art-card-title"><span>Revenue trend</span><i>● ● ●</i></div><div class="art-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="art-total"><b>$128,450</b><small>Monthly revenue</small></div></div>
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          </div>
+          <div class="hero-foot"><span>YOUR WORKSPACE, AT A GLANCE</span><span>Overview <i></i> Customers <i></i> Expenses <i></i> Forecast</span></div>
+        </section>
+
+        <div class="guide-search-row">
+          <div><span class="guide-section-kicker">THE ESSENTIALS</span><h2>Everything you need to get started</h2></div>
+          <label class="guide-search"><span>⌕</span><input id="guide-search" type="search" placeholder="Search this guide" aria-label="Search this guide"><kbd>Ctrl K</kbd></label>
+        </div>
+        <p class="no-results" id="guide-no-results" hidden>No guide sections match that search. Try another word.</p>
+
+        <section class="doc-section" id="overview" data-guide-section>
+          <div class="section-heading"><span class="section-number">01</span><div><h2>Your workspace</h2><p>One place to explore your business performance.</p></div></div>
+          <div class="doc-card">
+            <p>The BPR dashboard turns financial data into a readable summary of revenue, costs, profitability, and trends. The Overview keeps its key metrics and monthly performance chart visible, with secondary analysis available under <b>More analysis</b>. It loads the included 1,000-row daily dataset by default, groups it into monthly totals, and lets you upload another compatible CSV. KPI values count up and charts animate when data or the reporting period changes; system reduced-motion preferences are respected.</p>
+            <div class="feature-grid">
+              <article class="feature-card"><span class="feature-icon amber">▦</span><h3>Overview</h3><p>See the key metrics and monthly trend first. Expand More analysis for alerts, comparisons, expenses, and forecast.</p></article>
+              <article class="feature-card"><span class="feature-icon blue">↕</span><h3>Alerts &amp; comparisons</h3><p>Monitor large month-over-month changes and compare matching months or quarters across years.</p></article>
+              <article class="feature-card"><span class="feature-icon green">♙</span><h3>Customers</h3><p>A searchable example account directory with status, segment, contact, and sample lifetime value.</p></article>
+              <article class="feature-card"><span class="feature-icon violet">◷</span><h3>Expenses</h3><p>Category-level spending, share of total, monthly average, latest month, and CSV export.</p></article>
+              <article class="feature-card"><span class="feature-icon blue">☼</span><h3>Your workspace</h3><p>Switch between dark and light appearance. Your choice is remembered in this browser.</p></article>
+            </div>
+            <div class="callout warning"><span>!</span><p><strong>Alerts and year-over-year analysis</strong> Alerts compare the latest complete month with the prior consecutive month. They flag expenses up at least 30%, revenue down at least 25%, or net margin down at least 5 percentage points; percentage alerts need a nonzero prior-period baseline. Use the Overview comparison selector for the same month or same quarter one year earlier. Partial current months are excluded, and quarter comparisons require all three months in both years.</p></div>
+            <div class="callout"><span>✦</span><p><strong>Quick start</strong> Start the local web server and open the dashboard to see the included financial dataset. Use <b>Upload CSV</b> to temporarily load another file. The detailed format is in <a href="#csv">Upload your CSV</a>.</p></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="metrics" data-guide-section>
+          <div class="section-heading"><span class="section-number">02</span><div><h2>Understand the numbers</h2><p>What each dashboard metric means and how it is calculated.</p></div></div>
+          <div class="doc-card table-card">
+            <div class="table-scroll">
+              <table class="guide-table">
+                <thead><tr><th>Metric</th><th>How it is calculated</th><th>How to read it</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Revenue</strong></td><td>Sum of the <code>revenue</code> values</td><td>Total sales or income recorded in the selected period.</td></tr>
+                  <tr><td><strong>Total expenses</strong></td><td>COGS + payroll + rent + marketing + software + other expenses</td><td>The combined costs represented by the expense columns.</td></tr>
+                  <tr><td><strong>Net profit</strong></td><td>Revenue − total expenses</td><td>What remains after the included expenses are deducted.</td></tr>
+                  <tr><td><strong>Net profit margin</strong></td><td>Net profit ÷ revenue × 100</td><td>Profit expressed as a percentage of revenue.</td></tr>
+                  <tr><td><strong>Expenses / revenue</strong></td><td>Total expenses ÷ revenue × 100</td><td>The share of revenue used by the included expenses.</td></tr>
+                  <tr><td><strong>Expense share</strong></td><td>Category total ÷ total expenses × 100</td><td>How much each category contributes to all included expenses.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-caption">These are management-analysis calculations. They may not match accounting statements if your source data excludes costs, taxes, adjustments, or other accounts.</p>
+          </div>
+        </section>
+
+        <section class="doc-section" id="csv" data-guide-section>
+          <div class="section-heading"><span class="section-number">03</span><div><h2>Upload your financial data</h2><p>Use a CSV with consistent monthly or daily financial amounts.</p></div></div>
+          <div class="doc-card">
+            <div class="steps-grid">
+              <div class="step"><b>1</b><div><strong>Open the dashboard</strong><p>Start the local server from the project folder and visit <code>http://localhost:8000</code>.</p></div></div>
+              <div class="step"><b>2</b><div><strong>Choose your file</strong><p>Select <b>Upload CSV</b> in the top bar or <b>Upload data</b> in the dashboard.</p></div></div>
+              <div class="step"><b>3</b><div><strong>Review the result</strong><p>Check the loaded row/month count, reporting period, and totals on Overview and Expenses.</p></div></div>
+            </div>
+            <div class="csv-header-row"><div><h3>Required columns</h3><p>The data header may follow a summary section; the importer finds the matching row.</p></div><button class="copy-button" id="copy-csv-header" type="button">Copy header <span>⧉</span></button></div>
+            <pre class="code-block"><code id="csv-header-text">date,revenue,cogs,payroll,rent,marketing,software,other_expenses</code></pre>
+            <div class="table-scroll csv-table-wrap">
+              <table class="guide-table compact-table">
+                <thead><tr><th>Column</th><th>Meaning</th><th>Example</th></tr></thead>
+                <tbody>
+                  <tr><td><code>date</code></td><td>Month or transaction date. Accepted as YYYY-MM or YYYY-MM-DD.</td><td><code>2026-03</code> or <code>2026-03-17</code></td></tr>
+                  <tr><td><code>customer_name</code> (optional)</td><td>Name associated with the financial row. Unique names and their summed revenue appear on the Customers page.</td><td><code>Sofia Novak</code></td></tr>
+                  <tr><td><code>revenue</code></td><td>Revenue for the reporting row.</td><td><code>12500.00</code></td></tr>
+                  <tr><td><code>cogs</code></td><td>Cost of goods sold.</td><td><code>4200.00</code></td></tr>
+                  <tr><td><code>payroll</code>, <code>rent</code></td><td>Payroll and rent costs.</td><td><code>3000.00</code>, <code>800.00</code></td></tr>
+                  <tr><td><code>marketing</code>, <code>software</code></td><td>Marketing and software costs.</td><td><code>500.00</code>, <code>120.00</code></td></tr>
+                  <tr><td><code>other_expenses</code></td><td>Travel and other operating costs.</td><td><code>180.00</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout warning"><span>!</span><p><strong>Important</strong> Use one currency and nonnegative numeric values without currency symbols or thousands separators. Daily rows are summed by month automatically. If <code>customer_name</code> is present, the Customers page sums revenue by name and shows each name's latest date; email, segment, and customer status are not inferred. Each expense category must be separate; the app calculates expense totals itself.</p></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="customers" data-guide-section>
+          <div class="section-heading"><span class="section-number">04</span><div><h2>Customer details</h2><p>Review demo accounts, import a directory, or extract customer names from a financial CSV.</p></div></div>
+          <div class="doc-card split-card">
+            <div><h3>What you can do</h3><ul class="check-list"><li>Search by customer, email, or segment.</li><li>Filter the customer statuses or names found in a financial CSV.</li><li>When a financial CSV has <code>customer_name</code>, see one entry per unique name, revenue summed from that name's rows, and its latest date.</li><li>Use <strong>Import CSV</strong> to replace the current list with a full customer directory.</li></ul><p>A separate customer-directory CSV uses these columns:</p><pre><code>customer_name,email,segment,lifetime_value,last_activity,status</code></pre><p>Status must be <code>Active</code>, <code>At risk</code>, or <code>Prospect</code>. Download the included customer CSV to use as a template.</p></div>
+            <div class="notice-card"><span class="notice-icon">ⓘ</span><div><strong>Know what the values represent</strong><p>The default list contains 100 fictional records from <code>data/customer_data.csv</code>. A financial upload with customer names replaces that list with names and revenue aggregated from the uploaded rows; it does not invent email addresses, segments, or activity status. The financial upload remains in this browser session only. Reloading restores the default finance and customer sample data.</p></div></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="expenses" data-guide-section>
+          <div class="section-heading"><span class="section-number">05</span><div><h2>Expenses page</h2><p>Drill into the costs behind your overall result.</p></div></div>
+          <div class="doc-card">
+            <p>The Expenses page breaks the selected data period down into the six expense categories. Its totals, monthly averages, expense shares, and latest-month values update whenever the source data or Overview reporting period changes.</p>
+            <div class="expense-preview">
+              <div><span>01</span><b>Cost of goods sold</b><small>Direct costs associated with goods sold</small></div>
+              <div><span>02</span><b>Payroll</b><small>Employee compensation included in your file</small></div>
+              <div><span>03</span><b>Rent</b><small>Workspace or facility rent costs</small></div>
+              <div><span>04</span><b>Marketing</b><small>Marketing and campaign spend</small></div>
+              <div><span>05</span><b>Software</b><small>Software and subscription costs</small></div>
+              <div><span>06</span><b>Travel &amp; other</b><small>Travel and miscellaneous operating spend</small></div>
+            </div>
+            <p class="table-caption">Use <b>Export expenses</b> to download the current category breakdown as a CSV.</p>
+          </div>
+        </section>
+
+        <section class="doc-section" id="forecast" data-guide-section>
+          <div class="section-heading"><span class="section-number">06</span><div><h2>Forecast and trend estimates</h2><p>A useful baseline—not a promise of future performance.</p></div></div>
+          <div class="doc-card">
+            <div class="forecast-method"><span class="method-icon">⌁</span><div><strong>Simple linear trend</strong><p>The dashboard fits an ordinary least-squares line to up to the latest 12 monthly values and projects revenue and net profit forward. Choose a 3-, 6-, or 12-month horizon.</p></div></div>
+            <div class="forecast-caveat"><strong>Use judgment with projections</strong><p>This baseline does not model seasonality, uncertainty, one-off events, price changes, business drivers, or market conditions. It is not a budget, financial advice, or a substitute for reviewed financial planning.</p></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="tools" data-guide-section>
+          <div class="section-heading"><span class="section-number">07</span><div><h2>Companion tools</h2><p>Use the project’s Excel, Python, SQL Server, and Power BI resources.</p></div></div>
+          <div class="doc-card tools-list">
+            <article><span class="tool-logo excel">X</span><div><h3>Excel workbook</h3><p>Formula-based dashboard, monthly detail table, and charts.</p><a href="excel/Financial_Performance_Analytics.xlsx" download>Download the workbook ↗</a></div></article>
+            <article><span class="tool-logo python">Py</span><div><h3>Python analysis</h3><p>Print a JSON financial summary and adjustable linear forecast. Workbook creation uses openpyxl.</p><pre class="mini-command">py python\analytics.py --horizon 6</pre></div></article>
+            <article><span class="tool-logo sql">DB</span><div><h3>SQL Server</h3><p>Starter schema, monthly performance view, trend and expense-mix queries.</p><a href="sql/schema.sql">Schema</a><span class="link-separator">·</span><a href="sql/analysis_queries.sql">Analysis queries</a></div></article>
+            <article><span class="tool-logo powerbi">P</span><div><h3>Power BI</h3><p>Reusable DAX measures for revenue, profit, margins, expenses, and year-over-year growth.</p><a href="powerbi/README.md">Setup notes</a><span class="link-separator">·</span><a href="powerbi/financial_measures.dax">DAX measures</a></div></article>
+          </div>
+          <div class="doc-card setup-reference">
+            <details open>
+              <summary>Build or refresh the Excel workbook</summary>
+              <p>Install the workbook dependency, then run the generator from the project directory. It reads <code>data\financial_data.csv</code> and writes the workbook under <code>excel\</code>.</p>
+              <pre class="code-block"><code>py -m pip install -r requirements.txt
+py python\build_workbook.py</code></pre>
+              <p>A CSV uploaded into the browser is not automatically sent to the workbook generator. To use your own data in Excel, download the dashboard's normalized monthly CSV, back up the sample file, and place your data at <code>data\financial_data.csv</code> before rebuilding.</p>
+            </details>
+            <details>
+              <summary>Run Python analysis and tests</summary>
+              <p>Pass a CSV path and forecast horizon to print a JSON summary. The analytics command accepts monthly or daily records with the supported columns.</p>
+              <pre class="code-block"><code>py python\analytics.py --input data\financial_data.csv --horizon 6
+py -m unittest discover -s python\tests</code></pre>
+            </details>
+            <details>
+              <summary>Set up SQL Server</summary>
+              <ol><li>Create or select a database, then execute <code>sql\schema.sql</code>.</li><li>Import monthly data into <code>dbo.MonthlyFinancials</code>, mapping the date to <code>MonthStart</code> and each expense field to its matching column.</li><li>Run the queries in <code>sql\analysis_queries.sql</code> and adjust the example reporting dates.</li></ol>
+              <p>The table has one row per month. Roll daily data into months before importing; a repeated month is not a separate record in this SQL schema.</p>
+            </details>
+            <details>
+              <summary>Prepare a Power BI report</summary>
+              <ol><li>Import <code>dbo.MonthlyFinancials</code> from SQL Server or load a normalized monthly CSV.</li><li>Create a calendar table, mark its Date column as the date table, and relate it to <code>MonthlyFinancials[MonthStart]</code>.</li><li>Add the DAX measures individually using <b>Modeling → New measure</b>.</li><li>Build KPI cards, a monthly revenue/profit line chart, expense-category visuals, and a date slicer.</li></ol>
+              <p>Sort the calendar's YearMonth label by a numeric year-month key so months appear chronologically.</p>
+            </details>
+            <p class="integration-note"><span>ⓘ</span> These are companion templates and scripts. They are not live database connections to the browser dashboard.</p>
+          </div>
+        </section>
+
+        <section class="doc-section" id="troubleshooting" data-guide-section>
+          <div class="section-heading"><span class="section-number">08</span><div><h2>Troubleshooting &amp; data notes</h2><p>Common fixes and important assumptions.</p></div></div>
+          <div class="doc-card faq-list">
+            <details open><summary>The dashboard does not load its default data</summary><p>Run a local web server in the BPR project directory with <code>py -m http.server 8000</code>, then open <code>http://localhost:8000</code>. Opening the HTML file directly can prevent the browser from loading the default CSV.</p></details>
+            <details><summary>The CSV says a date is invalid</summary><p>Use <code>YYYY-MM</code> or a valid <code>YYYY-MM-DD</code> date. Daily rows are grouped into calendar months.</p></details>
+            <details><summary>My totals differ from accounting reports</summary><p>Check that all amounts use the same currency and that all relevant costs are included in the supported categories. This project is a starter analysis; it does not apply accounting adjustments, taxes, or chart-of-account mappings.</p></details>
+            <details><summary>Will my uploaded file still be there after refresh?</summary><p>No. CSV uploads are processed in the current browser session and are not saved to a server. Upload the file again after reloading the page.</p></details>
+            <details><summary>Where do I find the full technical notes?</summary><p>See <a href="README.md">README.md</a> for project setup and implementation notes. Run the tests with <code>py -m unittest discover -s python\tests</code>.</p></details>
+          </div>
+          <div class="final-callout"><span>✦</span><div><strong>Ready to explore?</strong><p>Open the dashboard, upload your CSV, and review the overview and expense mix.</p></div><a href="index.html">Go to dashboard <b>→</b></a></div>
+        </section>
+
+        <footer class="guide-footer"><a href="index.html">BPR Corporation</a><span>Financial performance workspace <i></i> Project guide</span></footer>
+      </main>
+    </div>
+    <div class="guide-toast" id="guide-toast" role="status" aria-live="polite"></div>
+    <script src="guide.js?v=2"></script>
+  </body>
+</html>
