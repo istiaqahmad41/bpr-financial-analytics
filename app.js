@@ -769,7 +769,7 @@ function downloadReport() {
 
 async function loadDefaultData() {
   try {
-    const response = await fetch("data/financial_performance_1000_rows.csv");
+    const response = await fetch("data/bpr_alert_dataset_5000.csv");
     if (!response.ok) throw new Error(`Could not load the default financial data (${response.status}).`);
     const parsed = parseCsv(await response.text());
     records = parsed.records;

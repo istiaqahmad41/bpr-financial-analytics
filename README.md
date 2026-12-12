@@ -1,8 +1,8 @@
 # Financial Performance & Profitability Analytics
 
-A ready-to-run finance analytics starter project for exploring business expenses, revenue, profit margins, trends, and a simple directional forecast. The browser dashboard loads the provided 1,000-row daily financial dataset by default, rolls it up into monthly totals, and can load a replacement CSV.
+A ready-to-run finance analytics starter project for exploring business expenses, revenue, profit margins, trends, and a simple directional forecast. The browser dashboard loads the provided 5,000-row daily financial dataset by default, rolls it up into monthly totals, and can load a replacement CSV.
 
-> **Dataset note:** `data/financial_performance_1000_rows.csv` is the dashboard's default dataset copied from the supplied file. The separate `data/financial_data.csv` remains synthetic sample data used by the Python and Excel starter tooling. Confirm that financial data is reviewed and authorized before using it for decisions.
+> **Dataset note:** `data/bpr_alert_dataset_5000.csv` is the dashboard's default dataset copied from the supplied file. The separate `data/financial_data.csv` remains synthetic sample data used by the Python and Excel starter tooling. Confirm that financial data is reviewed and authorized before using it for decisions.
 
 ## What is included
 
@@ -22,7 +22,7 @@ From this directory, start a local static server:
 py -m http.server 8000
 ```
 
-Open [http://localhost:8000](http://localhost:8000). The dashboard fetches `data/financial_performance_1000_rows.csv` by default, so use a local server instead of opening `index.html` directly.
+Open [http://localhost:8000](http://localhost:8000). The dashboard fetches `data/bpr_alert_dataset_5000.csv` by default, so use a local server instead of opening `index.html` directly.
 
 Use **Upload data** to load another CSV in the browser. The CSV must use these financial columns; the data header can appear after a summary section, and rows before it are ignored. Add an optional `customer_name` column to extract unique names for the Customers page.
 
