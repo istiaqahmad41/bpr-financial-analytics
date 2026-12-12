@@ -1,8 +1,25 @@
-# Financial Performance & Profitability Analytics
+# BPR Financial Analytics Dashboard
 
-A ready-to-run finance analytics starter project for exploring business expenses, revenue, profit margins, trends, and a simple directional forecast. The browser dashboard loads the provided 5,000-row daily financial dataset by default, rolls it up into monthly totals, and can load a replacement CSV.
+A browser-based financial analytics dashboard for exploring business revenue, expenses, profitability, trends, and directional forecasts. It starts with a 5,000-row daily demo dataset, summarizes results into monthly KPIs, and supports importing your own financial CSV files.
 
 > **Dataset note:** `data/bpr_alert_dataset_5000.csv` is the dashboard's default dataset copied from the supplied file. The separate `data/financial_data.csv` remains synthetic sample data used by the Python and Excel starter tooling. Confirm that financial data is reviewed and authorized before using it for decisions.
+
+## Screenshots
+
+Put screenshots in [`assets/screenshots/`](assets/screenshots/) in the repository. Suggested filenames:
+
+- `overview.png` — dashboard overview
+- `revenue-daily.png` — daily revenue and profit chart
+- `profit-outlook.png` — forecast panel
+- `multi-file-import.png` — CSV import page
+
+To display a screenshot here, add the image file and uncomment or copy the matching Markdown:
+
+```markdown
+![BPR dashboard overview](assets/screenshots/overview.png)
+```
+
+Use the same pattern for the other images, changing the filename and description. PNG or JPG screenshots work well.
 
 ## What is included
 
