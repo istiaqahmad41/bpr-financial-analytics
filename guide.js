@@ -62,7 +62,7 @@ document.addEventListener("keydown", (event) => {
     searchInput.focus();
   }
 });
-applyTheme(localStorage.getItem("bpr-theme") || "dark");
+applyTheme(localStorage.getItem("bpr-theme") || "light");
 
 if (location.hash) {
   const selectedLink = guideLinks.find((link) => link.hash === location.hash);

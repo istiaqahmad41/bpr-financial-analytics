@@ -906,7 +906,7 @@ window.addEventListener("hashchange", () => {
   showView(location.hash.slice(1));
 });
 applyAnimationSpeedStyles();
-setTheme(localStorage.getItem("bpr-theme") || "dark");
+setTheme(localStorage.getItem("bpr-theme") || "light");
 revealOverviewDetails(location.hash);
 showView(location.hash.slice(1));
 loadDefaultData();
